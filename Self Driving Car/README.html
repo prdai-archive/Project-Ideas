@@ -1,0 +1,658 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Self Driving Car</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	text-indent: -1.7em;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+}
+
+.simple-table-header {
+	background: rgb(247, 246, 243);
+	color: black;
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(145, 145, 142, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(187, 132, 108, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(215, 129, 58, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 148, 51, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(108, 155, 125, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(91, 151, 189, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(167, 130, 195, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(205, 116, 159, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(225, 111, 100, 1);
+}
+.highlight-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.highlight-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(145, 145, 142, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(187, 132, 108, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(215, 129, 58, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 148, 51, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(108, 155, 125, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(91, 151, 189, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(167, 130, 195, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(205, 116, 159, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(225, 111, 100, 1);
+}
+.block-color-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.block-color-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-pink { background-color: rgba(245, 224, 233, 1); }
+.select-value-color-purple { background-color: rgba(232, 222, 238, 1); }
+.select-value-color-green { background-color: rgba(219, 237, 219, 1); }
+.select-value-color-gray { background-color: rgba(227, 226, 224, 1); }
+.select-value-color-orange { background-color: rgba(250, 222, 201, 1); }
+.select-value-color-brown { background-color: rgba(238, 224, 218, 1); }
+.select-value-color-red { background-color: rgba(255, 226, 221, 1); }
+.select-value-color-yellow { background-color: rgba(253, 236, 200, 1); }
+.select-value-color-blue { background-color: rgba(211, 229, 239, 1); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="711e2851-7f9b-49ee-a5bf-ac4caa5694bf" class="page mono"><header><img class="page-cover-image" src="https://images.unsplash.com/photo-1485463611174-f302f6a5c1c9?ixlib=rb-1.2.1&amp;q=85&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb" style="object-position:center 31.379999999999995%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaigApTKy_GIrC2p9zn0n44hwYgGoDYskM9g&amp;usqp=CAU"/></div><h1 class="page-title">Self Driving Car</h1></header><div class="page-body"><ul id="aa0bab43-32d8-4769-a7b1-06c359d34e66" class="toggle"><li><details open=""><summary>Table of Content</summary><p id="208eae5f-0c8f-4f88-95d9-8a91fb4afcb8" class="">Project Idea</p><p id="4c76e7c1-6926-4107-8209-6a60dc29c41c" class="">Why am I doing this Project</p><p id="3e10dd86-863c-4d4b-9a41-22f76e2cbae6" class="">Article Summary</p><p id="68e66312-ef51-42a8-856d-a4b8f6fd8f75" class="">More Indepth</p><p id="cf896d33-0e72-4f08-a960-63c7adf5267d" class="">The target of this Project (Goals)</p><p id="62a7e7e8-2827-4ff4-b929-1cf49c900a5a" class="">What I want to learn</p><p id="7fe6b8f5-16d9-4941-8d08-849ecd300019" class="">Todo List</p><p id="19fe2889-6a48-431b-95c7-813fe56c16bc" class="">Resources</p><p id="4f2f08dc-3992-4dfb-9230-9079a016d279" class="">Blog / Tracking</p></details></li></ul><hr id="7b76f140-614f-403c-8cb7-a9672d2826fe"/><h1 id="77700c98-cd16-49db-b89f-7385b0281e5d" class="">Project Idea</h1><ul id="6c7edeb1-a212-4a2c-8daf-5d81f48b6bf2" class="bulleted-list"><li style="list-style-type:disc">The main idea is the create a real-world environment for the vehicle and it will need to work correctly. so this will be a small part of my room.<ul id="658ec37f-8a62-4031-9b15-0fb77fe8d9c0" class="bulleted-list"><li style="list-style-type:circle">This will be trained and don&#x27;t all of the other stuff as if it was in a real road.</li></ul></li></ul><hr id="9ec192e8-53f4-4880-9457-62e4ada4e963"/><h1 id="0e77c569-c22a-4b19-bc88-c1a0fb343c08" class="">Why am I doing this Project?</h1><ul id="b56a052c-e4ad-4775-b4bc-d96bc9f34666" class="bulleted-list"><li style="list-style-type:disc">It is because I am a big fan of Tesla and self-driving and EVs in general so I am interested in more of what is gone BTS but I know most of it but piecing everything together is also really hard.</li></ul><ul id="25754598-fa07-4ae4-9362-ecd365b713a9" class="bulleted-list"><li style="list-style-type:disc">And also I want a hard and competitive project that I currently with my knowledge cant</li></ul><ul id="b59ed9bb-ad29-429f-b25f-e899527fba59" class="bulleted-list"><li style="list-style-type:disc">And I want to learn more new technologies and concepts and theories (More in the &quot;What I want to Learn Section&quot;)</li></ul><hr id="aae744a2-70c0-45c9-8ed6-7e15c4bb2a1b"/><h1 id="c1dfb8d1-4dba-4fb5-87ed-ff288dbcb3a7" class="">Article Summary</h1><ul id="047c3390-de1a-4f86-bcb2-d0445861d065" class="bulleted-list"><li style="list-style-type:disc">Features<ul id="6e51788d-deb5-4383-9c2c-c83b22c7ebfb" class="bulleted-list"><li style="list-style-type:circle">Automatic emergency braking</li></ul><ul id="b7e1feb4-43ea-4fb8-aeab-105b69bce0d3" class="bulleted-list"><li style="list-style-type:circle">Lane centering assist</li></ul><ul id="41a00ce6-f08f-490d-9091-198c33590f15" class="bulleted-list"><li style="list-style-type:circle">Pedestrian and rear automatic emergency braking</li></ul><ul id="3db8f9b6-1d31-46fc-a923-2f57c6d2ecc8" class="bulleted-list"><li style="list-style-type:circle">Rear cross-traffic alerts</li></ul><ul id="8b2ce21c-3d8a-4625-b286-447c1fa7e78d" class="bulleted-list"><li style="list-style-type:circle">Adaptive cruise control</li></ul><ul id="3cdec0b1-2b88-44d3-a857-88bf02532b5d" class="bulleted-list"><li style="list-style-type:circle">Lane keep assist</li></ul><ul id="85cc335a-8036-48b0-844a-12ee028d97df" class="bulleted-list"><li style="list-style-type:circle">Self-park</li></ul><ul id="37375730-511b-4808-ac13-1ea7644901cc" class="bulleted-list"><li style="list-style-type:circle">Traffic jam assist</li></ul></li></ul><ul id="ca51efe0-bf61-4367-bbef-4e7b215c404f" class="bulleted-list"><li style="list-style-type:disc">Sensors<ul id="1920f32e-ecbe-4960-adf9-223619376a3e" class="bulleted-list"><li style="list-style-type:circle">Lidar</li></ul><ul id="6ec394e8-1a4c-4093-bb34-8a2347731bb5" class="bulleted-list"><li style="list-style-type:circle">Radar</li></ul><ul id="481af4b8-c77e-4bd1-ba0e-e06ab07a52d8" class="bulleted-list"><li style="list-style-type:circle">Weather</li></ul><ul id="bcff3cfe-303d-4705-a271-27dea888eaf9" class="bulleted-list"><li style="list-style-type:circle">AI</li></ul></li></ul><hr id="d636b289-c03d-498c-a94c-19840b639802"/><h1 id="67ae53e0-371c-4b7c-ab54-e5a151ea563e" class="">More Indepth</h1><ul id="958932f6-bcb9-47c6-bf18-9c7e17ded927" class="bulleted-list"><li style="list-style-type:disc">Automatic emergency braking<ul id="29cdd5a2-9727-4a63-9e93-be5acc64f307" class="bulleted-list"><li style="list-style-type:circle">This feature is easy to implement it needs a Lidar or Ultrasonic sensor to check if there is some thing near</li></ul><ul id="12bfc06d-2ddd-4cf5-8ae9-a4b6139b1cec" class="bulleted-list"><li style="list-style-type:circle">But I could try and do this with AI also which will be hard but that&#x27;s the target of the project</li></ul></li></ul><ul id="a647d624-58ef-4b79-a848-c9569c3785c0" class="bulleted-list"><li style="list-style-type:disc">Lane centering assist<ul id="acf1b6e9-4479-4abf-b7eb-2d852e8f9757" class="bulleted-list"><li style="list-style-type:circle">I am thinking of using edge detection so I can detect the line and the path way</li></ul></li></ul><ul id="db6bfaca-64de-454b-9ea8-cec7da56415b" class="bulleted-list"><li style="list-style-type:disc">Pedestrian and rear automatic emergency braking<ul id="e27d91e6-154f-474b-a88c-7ad86b7c44db" class="bulleted-list"><li style="list-style-type:circle">Same as Automatic emergency braking</li></ul></li></ul><ul id="93712842-e66b-40ae-8f6b-29068523400f" class="bulleted-list"><li style="list-style-type:disc">Rear cross-traffic alerts<ul id="5c375a27-e033-4501-b6fd-78da12e81155" class="bulleted-list"><li style="list-style-type:circle">IDK</li></ul></li></ul><ul id="8d09f265-a998-4ed0-91f3-422485bef077" class="bulleted-list"><li style="list-style-type:disc">Adaptive cruise control<ul id="c47fb261-baa9-4eb8-9945-b0b7693f8d38" class="bulleted-list"><li style="list-style-type:circle">IDK</li></ul></li></ul><ul id="e245f0d5-3bd5-4879-b1f0-fbdfad912efa" class="bulleted-list"><li style="list-style-type:disc">Lane keep assist<ul id="4acd27e1-5eb5-482f-b252-c4451ee7aef1" class="bulleted-list"><li style="list-style-type:circle">IDK</li></ul></li></ul><ul id="890f10d7-812d-46a0-9255-fbe032519490" class="bulleted-list"><li style="list-style-type:disc">Self-park<ul id="b48ab77e-b3ad-4635-8ead-ab4719b823c6" class="bulleted-list"><li style="list-style-type:circle">IDK</li></ul></li></ul><ul id="3f1663f6-f90c-4f56-ac44-f94fb6a90330" class="bulleted-list"><li style="list-style-type:disc">Traffic jam assist<ul id="4f757df0-75f4-4954-bc97-85659c0d845a" class="bulleted-list"><li style="list-style-type:circle">IDK</li></ul></li></ul><hr id="703a08ef-dc5f-48d7-8faa-da9ae4cb2cac"/><h1 id="352c7791-05f8-4b3f-ab13-54f3f545596d" class="">The target of this Project (Goals)</h1><ul id="c0ef1578-de95-4316-8107-2d0d011ede50" class="bulleted-list"><li style="list-style-type:disc">Maths<ul id="7f2dee3b-9c5a-471e-9ca7-ec34b7ab83f7" class="bulleted-list"><li style="list-style-type:circle">I am going to learn all of the maths so I don&#x27;t need to be scared of maths<ul id="db96afe5-670d-4563-aab9-729019f604cc" class="bulleted-list"><li style="list-style-type:square">So this is kind of a cover for maths as &quot;Programming&quot; for a Project</li></ul></li></ul></li></ul><ul id="af443cc6-c6d6-49c8-bbfb-c246447c3c5f" class="bulleted-list"><li style="list-style-type:disc">AI<ul id="a0152b29-4eca-4cd9-b722-254393bc65ec" class="bulleted-list"><li style="list-style-type:circle">Object Detection</li></ul><ul id="4f668a6f-1ada-4f4f-b223-89737880635f" class="bulleted-list"><li style="list-style-type:circle">GAN</li></ul><ul id="723ae54f-8829-427b-986e-8a56cf557420" class="bulleted-list"><li style="list-style-type:circle">CNN<ul id="72020fc8-6d56-4f79-94d8-6176f7e120c6" class="bulleted-list"><li style="list-style-type:square">TL</li></ul></li></ul><ul id="2402c603-4ad1-4639-93d3-38eecafee384" class="bulleted-list"><li style="list-style-type:circle">NLP</li></ul><ul id="456d64fd-1f49-4f5c-aafa-bb107d12a7b9" class="bulleted-list"><li style="list-style-type:circle">RNN</li></ul></li></ul><p id="79555063-945f-4a20-b6bf-8b80d599ab53" class="">
+</p><p id="0c538277-13b7-4bfa-9d11-82239ffb4d5a" class="">
+</p></div></article></body></html>
